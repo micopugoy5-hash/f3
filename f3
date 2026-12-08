@@ -1,0 +1,83 @@
+#include <stdio.h>
+
+int main() {
+    int n, i, qty, cd = 0;
+    float price, sub, disc, due, total = 0;
+
+    /* 1. input number of customers */
+    printf("Number of customers: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Sorry. Number of customers must be a positive number. Please check your data.\n");
+        return 1;
+    }
+
+    /* 2. repeat for each customer */
+    for (i = 1; i <= n; i++) {
+
+        printf("\nCustomer %d:\n", i);
+        sub = 0;
+
+        /* 3. repeat until the price is 0 */
+        for (price = 1; price != 0; ) {
+
+            printf("Price: ");
+            if (scanf("%f", &price) != 1) {
+                printf("Sorry. Price must be a number. Please check your data.\n");
+                return 1;
+            }
+
+            /* 4. reject negative price (it will ask the price again) */
+            if (price < 0) {
+                printf("Invalid! Price must not be negative.\n");
+            }
+            /* 5. positive price, so ask the quantity */
+            else if (price > 0) {
+
+                /* 6. repeat until the quantity is positive */
+                for (qty = 0; qty <= 0; ) {
+                    printf("Quantity: ");
+                    if (scanf("%d", &qty) != 1) {
+                        printf("Sorry. Quantity must be a number. Please check your data.\n");
+                        return 1;
+                    }
+                    if (qty <= 0) {
+                        printf("Invalid! Quantity must be a positive whole number.\n");
+                    }
+                }
+
+                /* 7. add to the subtotal */
+                sub = sub + price * qty;
+            }
+        }
+
+        /* 8. discount depends on the subtotal */
+        if (sub < 1000) {
+            disc = 0;
+        }
+        else if (sub < 2000) {
+            disc = sub * 0.05;
+        }
+        else {
+            disc = sub * 0.10;
+        }
+
+        due = sub - disc;
+
+        /* 9. add to total sales, count customers with discount */
+        total = total + due;
+        if (disc > 0) {
+            cd++;
+        }
+
+        /* 10. display this customer's bill */
+        printf("Subtotal: PHP %.2f\n", sub);
+        printf("Discount: PHP %.2f\n", disc);
+        printf("Amount due: PHP %.2f\n", due);
+    }
+
+    /* 11. display the totals */
+    printf("\nTotal sales: PHP %.2f\n", total);
+    printf("Customers with discount: %d\n", cd);
+
+    return 0;
+}
